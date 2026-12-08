@@ -1,8 +1,14 @@
+import os
 import sqlite3
 from pathlib import Path
 from contextlib import contextmanager
 
-DB_PATH = Path(__file__).resolve().parent / "cybershield.db"
+DB_PATH = Path(os.environ.get(
+    "CYBERSHIELD_DB_PATH",
+    str(Path(__file__).resolve().parent / "cybershield.db")
+))
+
+DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 @contextmanager
 def get_db():
