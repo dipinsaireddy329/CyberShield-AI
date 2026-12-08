@@ -1,0 +1,150 @@
+.threat-globe {
+  margin-top: 25px;
+  overflow: hidden;
+}
+
+.globe-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.globe-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.globe-heading p {
+  color: #86868b;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.globe-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.globe-controls button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #edf4ff;
+  color: #007aff;
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.globe-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 25px;
+}
+
+.globe-stage {
+  background: radial-gradient(
+    circle, #ffffff, #f0f5fc
+  );
+  border: 1px solid #e8edf5;
+  border-radius: 24px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.globe-stage canvas {
+  display: block;
+  width: 100%;
+  height: 400px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.globe-stage canvas:active {
+  cursor: grabbing;
+}
+
+.globe-stage p {
+  color: #86868b;
+  font-size: 12px;
+  padding-bottom: 15px;
+}
+
+.globe-feed {
+  background: #f8f9fc;
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.globe-feed h3 {
+  margin-bottom: 15px;
+}
+
+.globe-event {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e9eaf0;
+}
+
+.globe-event div {
+  flex: 1;
+}
+
+.globe-event small {
+  display: block;
+  color: #86868b;
+  margin-top: 5px;
+  font-size: 11px;
+}
+
+.globe-event b {
+  font-size: 13px;
+}
+
+.globe-dot,
+.globe-legend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.globe-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.globe-legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #515154;
+}
+
+.globe-disclaimer {
+  color: #86868b;
+  font-size: 11px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+@media (max-width: 950px) {
+  .globe-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .globe-stage canvas {
+    height: 330px;
+  }
+}

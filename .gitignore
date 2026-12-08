@@ -1,0 +1,40 @@
+
+backend/.secret
+backend/database/*.db
+
+# Security and environment secrets
+.env
+.env.*
+!.env.example
+backend/.secret
+*.pem
+*.key
+
+# Private databases
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Python environments
+.venv/
+.venv312/
+venv/
+__pycache__/
+*.pyc
+
+# Node dependencies
+node_modules/
+frontend/dist/
+
+# Operating system files
+.DS_Store
+
+# Development backups
+*.before_*
+*_backup.py
+*.log
+
+# Dataset - pending redistribution verification
+data/*.csv

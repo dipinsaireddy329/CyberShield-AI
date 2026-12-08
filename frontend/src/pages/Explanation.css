@@ -1,0 +1,106 @@
+.xai-panel {
+  margin: 25px 0;
+  padding: 25px;
+  border-radius: 22px;
+  background: linear-gradient(125deg, #f1f4ff, #faf5ff);
+  border: 1px solid #e4e6f7;
+}
+
+.xai-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.xai-heading p {
+  color: #86868b;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.xai-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 23px;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #007aff, #5856d6);
+  color: white;
+  font-weight: 600;
+}
+
+.xai-button:disabled {
+  opacity: 0.5;
+}
+
+.xai-results {
+  margin-top: 25px;
+}
+
+.xai-summary {
+  background: white;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 25px;
+}
+
+.xai-summary span {
+  color: #86868b;
+  font-size: 13px;
+}
+
+.xai-summary h2 {
+  font-size: 32px;
+  margin: 8px 0;
+}
+
+.xai-feature {
+  padding: 15px;
+  background: white;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+
+.xai-feature-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  font-size: 13px;
+}
+
+.xai-track {
+  height: 9px;
+  background: #edf0f5;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.xai-track div {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.5s;
+}
+
+.xai-feature small {
+  color: #86868b;
+  overflow-wrap: anywhere;
+}
+
+.xai-expand {
+  padding: 12px;
+  color: #007aff;
+  font-weight: 600;
+  margin-top: 15px;
+}
+
+.xai-note {
+  margin-top: 20px;
+  padding: 16px;
+  background: #ffffffa0;
+  border-radius: 12px;
+  color: #515154;
+  font-size: 12px;
+  line-height: 1.8;
+}

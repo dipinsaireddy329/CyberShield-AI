@@ -1,0 +1,44 @@
+
+CYBERSHIELD AI - API INTEGRATION TEST
+
+PASS 01 | Backend health
+PASS 02 | Five ML models loaded
+PASS 03 | Unauthenticated protection: /api/metrics
+PASS 04 | Unauthenticated protection: /api/features
+PASS 05 | Unauthenticated protection: /api/sample
+PASS 06 | Unauthenticated protection: /api/history
+PASS 07 | Unauthenticated protection: /api/admin/overview
+PASS 08 | Unauthenticated protection: /api/admin/users
+PASS 09 | User registration
+PASS 10 | User login
+PASS 11 | JWT token issued
+PASS 12 | Default role is user
+PASS 13 | User registration
+PASS 14 | User login
+PASS 15 | JWT token issued
+PASS 16 | Default role is user
+PASS 17 | Incorrect password rejected
+PASS 18 | Normal user denied admin access
+PASS 19 | Normal user denied user directory
+PASS 20 | Invalid JWT rejected
+PASS 21 | Authenticated metrics API
+PASS 22 | Real sample loaded
+PASS 23 | Sample has 20 features
+PASS 24 | Prediction using rf
+PASS 25 | Prediction using gb
+PASS 26 | Prediction using ada
+PASS 27 | Prediction using xgb
+PASS 28 | Prediction using stack
+PASS 29 | Missing features rejected
+PASS 30 | Invalid model rejected
+PASS 31 | Simulation prediction
+PASS 32 | Explainable AI returns 20 feature effects
+PASS 33 | CSV batch detection
+PASS 34 | All eight predictions saved
+PASS 35 | Correct prediction sources stored
+PASS 36 | User history isolation
+
+==================================================
+SUCCESS: ALL 36 CHECKS PASSED
+==================================================
+Temporary test accounts cleaned up.

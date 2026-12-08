@@ -1,0 +1,144 @@
+html {
+  scroll-behavior: smooth;
+}
+
+button, input, select {
+  transition: background-color 0.2s,
+              box-shadow 0.2s,
+              opacity 0.2s;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #007aff;
+  outline-offset: 3px;
+}
+
+.card {
+  transition: box-shadow 0.25s ease;
+}
+
+.card:hover {
+  box-shadow: 0 8px 30px rgba(0, 40, 90, 0.055);
+}
+
+.notification-wrapper {
+  position: relative;
+}
+
+.notification-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: #edf4ff;
+  color: #007aff;
+  border-radius: 12px;
+}
+
+.notification-popup {
+  position: absolute;
+  right: 0;
+  top: 52px;
+  width: min(370px, 90vw);
+  max-height: 520px;
+  overflow-y: auto;
+  background: white;
+  border: 1px solid #e5e5ea;
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 15px 50px #00000018;
+  z-index: 1000;
+}
+
+.notification-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.notification-popup p {
+  color: #86868b;
+  margin: 10px 0;
+}
+
+.notification-event {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.notification-event small {
+  display: block;
+  margin-top: 5px;
+  color: #86868b;
+  font-size: 11px;
+}
+
+@media (max-width: 800px) {
+  .app {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 16px !important;
+  }
+
+  .sidebar .nav {
+    display: inline-flex;
+    margin: 4px;
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .sidebar footer {
+    display: none;
+  }
+
+  .app main {
+    width: 100%;
+    min-width: 0;
+    padding: 18px;
+  }
+
+  .stats, .panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .notification-popup {
+    position: fixed;
+    top: 70px;
+    right: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats, .panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

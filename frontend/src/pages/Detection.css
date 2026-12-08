@@ -1,0 +1,144 @@
+.detection-heading {
+  margin-bottom: 28px;
+}
+
+.detection-heading p {
+  color: #86868b;
+}
+
+.detection-form label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #515154;
+  margin-top: 18px;
+}
+
+.detection-form input,
+.detection-form select {
+  display: block;
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #e5e5ea;
+  background: #f9f9fb;
+  border-radius: 11px;
+  margin-top: 8px;
+  outline: none;
+  color: #1d1d1f;
+}
+
+.detection-form input:focus,
+.detection-form select:focus {
+  border-color: #007aff;
+  box-shadow: 0 0 0 4px #007aff15;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px 20px;
+  margin-top: 15px;
+}
+
+.detect-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.detect-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #007aff;
+  color: white;
+  padding: 14px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.detect-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.reset-button {
+  background: #f0f0f5;
+  padding: 14px 24px;
+  border-radius: 12px;
+}
+
+.result-card {
+  margin-top: 24px;
+}
+
+.prediction-result {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 25px 0;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.prediction-result strong {
+  margin-left: auto;
+  font-size: 36px;
+  color: #007aff;
+}
+
+.detect-error {
+  color: #ff3b30 !important;
+  margin-top: 20px;
+}
+
+.confidence-note {
+  margin-top: 24px;
+}
+
+@media (max-width: 1000px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+  .prediction-result {
+    flex-wrap: wrap;
+  }
+}
+
+.sample-panel {
+  background: linear-gradient(120deg, #edf4ff, #f5f1ff);
+  border: 1px solid #e2e8f5;
+  border-radius: 18px;
+  padding: 22px;
+  margin-top: 24px;
+}
+
+.sample-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.sample-controls select {
+  flex: 1;
+  min-width: 150px;
+  margin: 0;
+  background: white;
+}
+
+.sample-verification {
+  background: #f5f5f7;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 25px;
+  line-height: 1.8;
+}
