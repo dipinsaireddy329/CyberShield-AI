@@ -1,5 +1,8 @@
 import { useState } from 'react'
-import { ShieldCheck, Eye, EyeOff, ArrowRight } from 'lucide-react'
+import {
+  ShieldCheck, Eye, EyeOff, ArrowRight,
+  Mail, LockKeyhole, User, LoaderCircle
+} from 'lucide-react'
 import api from '../services/api'
 import './Auth.css'
 
@@ -14,6 +17,8 @@ export default function Login({ onLogin }) {
 
   async function submit(e) {
     e.preventDefault()
+    if (loading) return
+
     setLoading(true)
     setError('')
 
@@ -29,129 +34,165 @@ export default function Login({ onLogin }) {
       })
 
       onLogin(data)
-
     } catch (err) {
       const detail = err.response?.data?.detail
-      setError(typeof detail === 'string'
-        ? detail
-        : 'Please check your details and try again.')
+      setError(
+        typeof detail === 'string'
+          ? detail
+          : 'Unable to continue. Check your details and connection.'
+      )
     } finally {
       setLoading(false)
     }
+  }
+
+  function switchMode() {
+    setRegister(v => !v)
+    setError('')
+    setPassword('')
+    setShow(false)
   }
 
   return (
     <div className="auth-layout">
       <section className="auth-visual">
         <div className="auth-brand">
-          <ShieldCheck size={30}/>
-          CyberShield AI
+          <ShieldCheck size={30} />
+          <span>CyberShield <span className="brand-ai">AI</span></span>
         </div>
 
         <div className="auth-hero">
-          <div className="shield-orb">
-            <ShieldCheck size={110} strokeWidth={1.2}/>
-          </div>
+          <div className="security-visual" aria-hidden="true">
+            <div className="radar-ring ring-one" />
+            <div className="radar-ring ring-two" />
+            <div className="radar-ring ring-three" />
+            <div className="orbit orbit-one" />
+            <div className="orbit orbit-two" />
 
-          <h1>Intelligence meets<br/>security.</h1>
-
-          <p>Machine learning-powered network threat
-          detection, designed for a safer digital world.</p>
-
-          <div className="auth-stats">
-            <div><strong>95.84%</strong><span>Test accuracy</span></div>
-            <div><strong>5</strong><span>ML models</span></div>
-            <div><strong>6</strong><span>Traffic classes</span></div>
+            <div className="shield-orb">
+              <ShieldCheck size={100} strokeWidth={1.3} />
+            </div>
           </div>
         </div>
-
-        <small>CyberShield AI · Network Intelligence</small>
       </section>
 
       <section className="auth-content">
         <form className="auth-form" onSubmit={submit}>
-
           <div className="auth-symbol">
-            <ShieldCheck size={30}/>
+            <ShieldCheck size={32} />
           </div>
 
-          <h1>{register ? 'Create your account' : 'Welcome back'}</h1>
+          <div className="auth-kicker">SECURITY WORKSPACE</div>
 
-          <p>{register
-            ? 'Get started with CyberShield AI.'
-            : 'Sign in to your security workspace.'}</p>
+          <h1>
+            {register ? 'Create account' : 'Welcome back'}
+          </h1>
 
-          {error && <div className="auth-error">{error}</div>}
+          <p>
+            {register
+              ? 'Create your CyberShield AI account.'
+              : 'Sign in to continue to your dashboard.'}
+          </p>
+
+          {error && (
+            <div className="auth-error" role="alert">
+              {error}
+            </div>
+          )}
 
           {register && (
             <label>
               Full name
-              <input
-                value={name}
-                onChange={e => setName(e.target.value)}
-                placeholder="Enter your name"
-                minLength={2}
-                maxLength={100}
-                autoComplete="name"
-                required
-              />
+              <div className="auth-input">
+                <User size={19} />
+                <input
+                  value={name}
+                  onChange={e => setName(e.target.value)}
+                  placeholder="Enter your full name"
+                  autoComplete="name"
+                  minLength={2}
+                  maxLength={100}
+                  required
+                />
+              </div>
             </label>
           )}
 
           <label>
             Email address
-            <input
-              type="email"
-              value={email}
-              onChange={e => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              autoComplete="email"
-              required
-            />
+            <div className="auth-input">
+              <Mail size={19} />
+              <input
+                type="email"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                placeholder="name@example.com"
+                autoComplete="email"
+                required
+              />
+            </div>
           </label>
 
           <label>
             Password
-            <div className="password-field">
+            <div className="auth-input">
+              <LockKeyhole size={19} />
               <input
                 type={show ? 'text' : 'password'}
                 value={password}
                 onChange={e => setPassword(e.target.value)}
-                placeholder={register
-                  ? 'At least 12 characters'
-                  : 'Enter your password'}
+                placeholder={register ? 'Minimum 12 characters' : 'Enter your password'}
+                autoComplete={register ? 'new-password' : 'current-password'}
                 minLength={register ? 12 : 1}
                 maxLength={128}
-                autoComplete={register
-                  ? 'new-password' : 'current-password'}
                 required
               />
-              <button type="button"
+
+              <button
+                type="button"
+                className="password-toggle"
                 aria-label={show ? 'Hide password' : 'Show password'}
-                onClick={() => setShow(!show)}>
-                {show ? <EyeOff size={19}/> : <Eye size={19}/>}
+                onClick={() => setShow(v => !v)}
+              >
+                {show ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
             </div>
           </label>
 
-          <button className="auth-submit" disabled={loading}>
-            {loading ? 'Please wait...' :
-              register ? 'Create account' : 'Sign in'}
-            <ArrowRight size={18}/>
+          <button
+            className="auth-submit"
+            type="submit"
+            disabled={loading}
+          >
+            {loading ? (
+              <>
+                <LoaderCircle className="auth-spinner" size={19} />
+                Authenticating...
+              </>
+            ) : (
+              <>
+                {register ? 'Create account' : 'Sign in'}
+                <ArrowRight size={19} />
+              </>
+            )}
           </button>
 
           <div className="auth-switch">
-            {register ? 'Already have an account?' : 'New to CyberShield?'}
-            <button type="button" onClick={() => {
-              setRegister(!register)
-              setError('')
-              setPassword('')
-            }}>
+            {register
+              ? 'Already have an account?'
+              : "Don't have an account?"}
+
+            <button
+              type="button"
+              disabled={loading}
+              onClick={switchMode}
+            >
               {register ? 'Sign in' : 'Create account'}
             </button>
           </div>
 
           <div className="auth-note">
+            <LockKeyhole size={14} />
             Passwords protected with Argon2 hashing
           </div>
         </form>
